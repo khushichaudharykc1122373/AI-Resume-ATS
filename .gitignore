@@ -1,0 +1,28 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+.DS_Store
+
+__pycache__/
+
+
+# Datasets
+*.csv
+
+# Logs
+*.log
+
+# ML models
+*.safetensors
+*.pkl
+
+# Virtual environment
+venv/
+
+# Streamlit secrets
+frontend/.streamlit/secrets.toml
+
+# Python compiled files
+*.pyc
