@@ -162,6 +162,16 @@ Screenshots of the working application will be added here.
 - AI-generated suggestions should be reviewed before being used.
 - Some features depend on external services and valid API credentials.
 
+## Acknowledgements
+
+This project was developed as a learning and implementation project based on the educational **AI Resume ATS** project by **Shradha Khapra**.
+
+I sincerely thank her for providing the learning resources and project foundation that helped me understand how to build an AI-powered ATS Resume Analyzer.
+
+I further configured, tested, and debugged the application, including its backend setup, authentication integration, and Groq LLM configuration as part of my learning journey.
+
+**Original project:** https://github.com/shradha-khapra/ai-resume-ats
+
 ## Author
 
 **Khushi Chaudhary**
