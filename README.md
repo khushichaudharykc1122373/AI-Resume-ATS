@@ -1,102 +1,180 @@
-# ATS Resume Scorer
+# AI Resume ATS Scorer
 
-A web app that scores how well a resume matches a job description and returns actionable feedback. Built with FastAPI + Streamlit, using spaCy and Sentence Transformers for NLP and the Groq API for LLM-generated suggestions.
+An AI-powered web application that analyzes resumes against job descriptions and provides ATS scores, skill-gap insights, and improvement suggestions.
 
-## What it does
+This project is based on an existing educational ATS Resume Scorer project. I have worked on setting up the development environment, configuring integrations, resolving runtime issues, and testing the application workflow.
 
-1. Upload a resume (PDF / DOC / DOCX) and paste a job description.
-2. The backend parses the resume, extracts skills and experience, and compares them to the JD using semantic similarity.
-3. You get an ATS score, a breakdown by category (formatting, keywords, content, skill validation, ATS compatibility), and LLM-written suggestions for what to improve.
-4. Past analyses are saved to your account so you can revisit them.
+## Features
 
-## Tech stack
+- Upload resumes in PDF, DOC, and DOCX formats.
+- Analyze resumes against job descriptions.
+- Generate an overall ATS score.
+- View category-wise scoring:
+  - Formatting
+  - Keywords and Skills
+  - Content Quality
+  - Skill Validation
+  - ATS Compatibility
+- Identify matched and missing job-description keywords.
+- View skill validation and skill gaps.
+- Generate AI-assisted resume improvement suggestions.
+- Download analysis reports.
+- User authentication and analysis history.
 
-- **Frontend:** Streamlit
-- **Backend:** FastAPI (Python)
-- **NLP:** spaCy (`en_core_web_md`), Sentence Transformers (`all-MiniLM-L6-v2`)
-- **LLM:** Groq API (Llama 3)
-- **Auth + Database:** Supabase (email/password and Google OAuth)
-- **PDF report export:** WeasyPrint + Jinja2
+## Technology Stack
 
-## Project structure
+| Component | Technology |
+|---|---|
+| Frontend | Streamlit |
+| Backend | FastAPI |
+| Programming Language | Python |
+| NLP | spaCy |
+| Semantic Similarity | Sentence Transformers |
+| Embedding Model | all-MiniLM-L6-v2 |
+| LLM Integration | Groq API |
+| Configured LLM | openai/gpt-oss-120b |
+| Authentication and Database | Supabase |
+| PDF Report Generation | WeasyPrint, Jinja2 |
 
+## How It Works
+
+1. The user uploads a resume and provides a job description.
+2. The backend extracts and processes resume information.
+3. NLP techniques identify skills, keywords, and relevant content.
+4. Semantic similarity and keyword matching help compare the resume with the job description.
+5. The scoring system evaluates different resume components.
+6. The application displays the ATS score, skill gaps, and improvement suggestions.
+
+## Project Structure
+
+```text
+AI-Resume-ATS/
+├── backend/
+│   ├── main.py
+│   ├── routes/
+│   └── services/
+├── frontend/
+│   ├── streamlit_app.py
+│   └── .streamlit/
+├── jupyter notebooks/
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
-ATS_SCORER/
-├── backend/              FastAPI app, NLP services, API routes
-├── frontend/             Streamlit app, views, components
-├── jupyter notebooks/    Research and dataset prep (not used at runtime)
-├── ml model/             Exported ML artifacts
-├── requirements.txt      Combined backend + frontend dependencies
-└── .env.example          Template for environment variables
-```
 
-## Setup
+## Installation and Setup
 
-### 1. Clone and create a virtual environment
+### 1. Clone the repository
 
 ```bash
-git clone <repo-url>
-cd ATS_SCORER
-python -m venv venv
-source venv/bin/activate         # Windows: venv\Scripts\activate
+git clone https://github.com/khushichaudharykc1122373/AI-Resume-ATS.git
+cd AI-Resume-ATS
 ```
 
-### 2. Install dependencies
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / GitHub Codespaces**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 python -m spacy download en_core_web_md
 ```
 
-WeasyPrint needs system libraries on Linux:
+### 4. Configure environment variables
+
+Create a `.env` file in the project root using the required environment variables.
+
+Configure your own:
+- Supabase URL and API credentials
+- Groq API key
+- Other required application settings
+
+Never upload `.env` or real API credentials to GitHub.
+
+The Streamlit configuration may also require `frontend/.streamlit/secrets.toml`, depending on your setup. Keep real secrets out of version control.
+
+### 5. Start the backend
+
+Open the first terminal:
 
 ```bash
-# Fedora
-sudo dnf install -y cairo pango gdk-pixbuf2 libffi
-
-# Debian / Ubuntu
-sudo apt install -y libcairo2 libpango-1.0-0 libpangoft2-1.0-0 libffi-dev
+python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### 3. Configure environment variables
+### 6. Start the frontend
 
-Copy the template and fill in your keys:
+Open a second terminal:
 
 ```bash
-cp .env.example .env
+python -m streamlit run frontend/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
 ```
 
-You need:
+Open the Streamlit application at:
 
-- A **Supabase** project — grab `SUPABASE_URL`, `SUPABASE_KEY` (service role), and `SUPABASE_ANON_KEY` from Project Settings → API.
-- A **Groq** API key from [console.groq.com](https://console.groq.com).
-- (Optional) Google OAuth set up in the Supabase dashboard if you want Google sign-in.
-
-The Streamlit frontend also reads Supabase config from `frontend/.streamlit/secrets.toml`. Copy `secrets.toml.example` to `secrets.toml` and fill it in.
-
-### 4. Run the backend
-
-From the project root:
-
-```bash
-uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+```text
+http://localhost:8501
 ```
 
-The API is now at `http://localhost:8000`.
+## My Project Work
 
-### 5. Run the frontend
+My work on this project has included:
 
-In a new terminal (with the venv activated):
+- Setting up the project in GitHub Codespaces.
+- Configuring the Python development environment and dependencies.
+- Setting up the FastAPI backend and Streamlit frontend.
+- Configuring Supabase authentication and Google OAuth.
+- Troubleshooting application startup and runtime errors.
+- Updating the configured Groq model to `openai/gpt-oss-120b`.
+- Testing resume analysis and job-description comparison.
+- Reviewing ATS scoring results, skill validation, and generated reports.
 
-```bash
-streamlit run frontend/streamlit_app.py
-```
+## Screenshots
 
-The app opens at `http://localhost:8501`.
+Screenshots of the working application will be added here.
 
-## Notes for students
+| Application | Screenshot |
+|---|---|
+| Resume Upload | `screenshots/resume-upload.png` |
+| ATS Score Dashboard | `screenshots/ats-score.png` |
+| Skill Validation | `screenshots/skill-validation.png` |
+| Job Description Comparison | `screenshots/jd-comparison.png` |
 
-- **Never commit `.env` or `secrets.toml`** — they hold API keys. Both are in `.gitignore`; check before you push.
-- The first run downloads the Sentence Transformer model (~80 MB). It's cached afterwards.
-- If you don't have a Groq key yet, the scoring still works — only the LLM suggestions section will be empty.
-- `jupyter notebooks/` and `ml model/` are for experimentation and aren't required to run the app.
+## Limitations
+
+- ATS scores are estimates based on the application's implemented scoring logic; they do not guarantee a particular result from commercial ATS platforms.
+- Results depend on resume formatting and the quality of extracted text.
+- AI-generated suggestions should be reviewed before being used.
+- Some features depend on external services and valid API credentials.
+
+## Acknowledgements
+
+This project is based on the original educational ATS Resume Scorer project by Shraddha Khapra.
+
+Original project: https://github.com/shradha-khapra/ai-resume-ats
+
+The original project and its author are acknowledged. The setup, configuration, debugging, and testing work described above reflects my contributions.
+
+## Author
+
+**Khushi Chaudhary**
+
+B.Tech Computer Science and Engineering  
+Interested in Artificial Intelligence, Machine Learning, NLP, and Python.
+
+GitHub: https://github.com/khushichaudharykc1122373required to run the app.
