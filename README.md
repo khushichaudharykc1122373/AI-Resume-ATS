@@ -172,6 +172,18 @@ I further configured, tested, and debugged the application, including its backen
 
 **Original project:** https://github.com/shradha-khapra/ai-resume-ats
 
+## My Contributions
+
+- Set up and configured the project in GitHub Codespaces.
+- Configured the Python environment and project dependencies.
+- Integrated Supabase authentication and Google OAuth.
+- Debugged backend issues and resolved runtime errors.
+- Updated the Groq LLM configuration to use `openai/gpt-oss-120b`.
+- Tested resume analysis, ATS scoring, skill validation, and job description comparison.
+- Created and maintained my own GitHub repository.
+
+**Note:** The project is based on an existing educational implementation. My contributions focus on setup, configuration, debugging, testing, and understanding the application workflow.
+
 ## Author
 
 **Khushi Chaudhary**
