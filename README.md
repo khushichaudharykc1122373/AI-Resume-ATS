@@ -162,14 +162,6 @@ Screenshots of the working application will be added here.
 - AI-generated suggestions should be reviewed before being used.
 - Some features depend on external services and valid API credentials.
 
-## Acknowledgements
-
-This project is based on the original educational ATS Resume Scorer project by Shraddha Khapra.
-
-Original project: https://github.com/shradha-khapra/ai-resume-ats
-
-The original project and its author are acknowledged. The setup, configuration, debugging, and testing work described above reflects my contributions.
-
 ## Author
 
 **Khushi Chaudhary**
